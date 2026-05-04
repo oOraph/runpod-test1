@@ -12,17 +12,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Pre-download the model into the image so cold starts don't hit the network
-RUN python3 -c "\
-from diffusers import DiffusionPipeline; \
-import torch; \
-DiffusionPipeline.from_pretrained( \
-    'stabilityai/stable-diffusion-xl-base-1.0', \
-    torch_dtype=torch.float16, \
-    variant='fp16', \
-    use_safetensors=True, \
-)"
-
 COPY handler.py .
 
 CMD ["python3", "-u", "handler.py"]

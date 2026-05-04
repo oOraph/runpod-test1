@@ -1,16 +1,20 @@
 import base64
 import io
+import os
 
 import runpod
 import torch
 from diffusers import DiffusionPipeline
 
+MODEL_PATH = os.environ.get("MODEL_PATH", "/runpod-volume/sdxl-base")
+
 # Loaded once at worker startup, reused across jobs
 pipe = DiffusionPipeline.from_pretrained(
-    "stabilityai/stable-diffusion-xl-base-1.0",
+    MODEL_PATH,
     torch_dtype=torch.float16,
     variant="fp16",
     use_safetensors=True,
+    local_files_only=True,
 )
 pipe.to("cuda")
 
